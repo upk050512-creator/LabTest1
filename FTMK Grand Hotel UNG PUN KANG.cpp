@@ -2,7 +2,6 @@
 #include <iomanip>
 using namespace std;
 
-double getPrice(int num1);
 double calculateDiscount(int num2, double subtotal);
 double computeAmounts(int num3, double subtotal);
 double applyPromo(char promo, double amount);
@@ -11,10 +10,13 @@ void displaySummary(double price, int night, double subtotal, double discount, d
 
 int main()
 {
-	int Room, Night;
+	int Night;
 	double Price, Subtotal, Discount, FinalTotal, GrandTotal;
+	double getPrice[3];
 	char Promo, Booking;
 
+	Price = 0.00;
+	Night = 0;
 	GrandTotal = 0.00;
 do
 	{
@@ -31,17 +33,33 @@ do
 	// Prompts user enter room type and number of nights stayed. Display proper error for invalid input.
 
 	cout << "Enter room type (1-3): ";
-	cin >> Room;
+	int r = 0;
+	cin >> getPrice[r];
 
-	while (Room < 1 || Room > 3)
+	while (getPrice[r] < 1 || getPrice[r] > 3)
 	{
 		cout << "Invalid input. Please enter only number 1-3. Thank you.\n";
 		cout << "\nEnter room type (1-3): ";
-		cin >> Room;
+		cin >> getPrice[r];
 	}
 
-	Price = getPrice(Room);
-
+	// modify my getPrice from user-defined function to array.
+	if (getPrice[r] == 1)
+	{
+		cout << "\nYou selected Standard Room.\n";
+		Price = 150.00;
+	}
+	else if (getPrice[r] == 2)
+	{
+		cout << "\nYou selected Deluxe Room.\n";
+		Price = 200.00;
+	}
+	else
+	{
+		cout << "\nYou selected Suite Room.\n";
+		Price = 300.00;
+	}
+	
 	cout << "\nEnter number of nights: ";
 	cin >> Night;
 
@@ -91,33 +109,12 @@ while (Booking == 'Y' || Booking == 'y');
 	
 	cout << "\n\nYour Grand Total for all bookings is: RM" << setprecision(2) << GrandTotal << endl;
 
-	cout << "\n\nThank you for using FTMK Grand Hotel Booking System. Goodbye!\n\n";
+	cout << "\n\nThank you for using FTMK Grand Hotel Booking System. Goodbye!\n\n\n";
 
 return 0;
 }
 
 // b. Modularity - user -defined functions for a. to f.
-double getPrice(int num1)
-{
-	double price;
-	price = 0.00;
-	switch (num1)
-	{
-	case 1:
-		cout << "\nYou selected Standard Room.\n";
-		price = 150.00;
-		break;
-	case 2:
-		cout << "\nYou selected Deluxe Room.\n";
-		price = 200.00;
-		break;
-	case 3:
-		cout << "\nYou selected Suite Room.\n";
-		price = 300.00;
-		break;
-	}
-	return price;
-}
 
 double calculateDiscount(int num2, double subtotal)
 {
